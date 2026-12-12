@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SmartTech WorkHub – Payment Preview</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">SmartTech <span>WorkHub</span></div>
+  <div class="badge">Preview only – no real payment</div>
+</header>
+
+<main class="wrap">
+  <section class="summary" aria-labelledby="sum-h">
+    <h1 id="sum-h">Review your order</h1>
+    <p class="lead">Choose a plan, pick how you want to pay, and see exactly what you will be charged.</p>
+
+    <div class="plans" role="radiogroup" aria-label="Plan">
+      <label class="plan"><input type="radio" name="plan" value="starter" data-price="2500" data-name="Starter">
+        <span class="plan-name">Starter</span><span class="plan-price">Rs 2,500<small>/month</small></span>
+        <span class="plan-desc">1 user, task board, monthly report</span></label>
+      <label class="plan"><input type="radio" name="plan" value="team" data-price="6000" data-name="Team" checked>
+        <span class="plan-name">Team</span><span class="plan-price">Rs 6,000<small>/month</small></span>
+        <span class="plan-desc">Up to 5 users, client portal, invoices</span></label>
+      <label class="plan"><input type="radio" name="plan" value="business" data-price="12000" data-name="Business">
+        <span class="plan-name">Business</span><span class="plan-price">Rs 12,000<small>/month</small></span>
+        <span class="plan-desc">Up to 20 users, analytics dashboard, priority support</span></label>
+    </div>
+
+    <dl class="totals">
+      <div><dt id="t-plan">Team plan</dt><dd id="t-price">Rs 6,000</dd></div>
+      <div><dt>Months</dt><dd><select id="months" aria-label="Months">
+        <option value="1">1 month</option><option value="3">3 months</option><option value="12">12 months (save 10%)</option></select></dd></div>
+      <div><dt>Discount</dt><dd id="t-disc">Rs 0</dd></div>
+      <div class="grand"><dt>Total due</dt><dd id="t-total">Rs 6,000</dd></div>
+    </dl>
+  </section>
+
+  <section class="pay" aria-labelledby="pay-h">
+    <h2 id="pay-h">Pay with</h2>
+    <div class="methods" role="tablist">
+      <button class="method active" data-m="jazz" role="tab" aria-selected="true">JazzCash</button>
+      <button class="method" data-m="easy" role="tab" aria-selected="false">Easypaisa</button>
+      <button class="method" data-m="bank" role="tab" aria-selected="false">Bank transfer</button>
+    </div>
+
+    <form id="payform" novalidate>
+      <div id="wallet-fields">
+        <label>Full name
+          <input id="name" type="text" autocomplete="name" placeholder="Murtajiz Mehdi" required></label>
+        <label>Mobile account number
+          <input id="phone" type="tel" inputmode="numeric" placeholder="03XX XXXXXXX" maxlength="12" required></label>
+        <p class="hint" id="wallet-hint">You will get a prompt in your JazzCash app to approve the payment.</p>
+      </div>
+
+      <div id="bank-fields" hidden>
+        <div class="bank-box">
+          <div><span>Account title</span><strong>SmartTech Solutions</strong></div>
+          <div><span>Bank</span><strong>Your bank name here</strong></div>
+          <div><span>Account / IBAN</span><strong>PKXX XXXX 0000 0000 0000 0000</strong></div>
+        </div>
+        <label>Transaction ID after transfer
+          <input id="txn" type="text" placeholder="e.g. 8841 2290 1167"></label>
+        <p class="hint">Replace the sample bank details above before going live.</p>
+      </div>
+
+      <p class="error" id="err" role="alert" hidden></p>
+      <button class="cta" type="submit" id="payBtn">Pay Rs 6,000</button>
+    </form>
+
+    <div class="done" id="done" hidden>
+      <h3>Payment request sent</h3>
+      <p id="done-text"></p>
+      <button class="cta ghost" id="again" type="button">Start over</button>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">SmartTech Solutions · Bhakkar, Punjab, Pakistan. This page is a design preview; no money is charged.</footer>
+<script src="script.js"></script>
+</body>
+</html>
