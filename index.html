@@ -1,84 +1,50 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SmartTech WorkHub – Payment Preview</title>
-<link rel="stylesheet" href="style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="SmartTech WorkHub offers website development, graphic design, data entry, SEO guidance and free digital learning resources.">
+  <meta name="theme-color" content="#07142f">
+  <title>SmartTech WorkHub | Learn • Work • Grow</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header class="top">
-  <div class="brand">SmartTech <span>WorkHub</span></div>
-  <div class="badge">Preview only – no real payment</div>
+<header class="topbar">
+  <div class="topline"><span>● Online</span><a href="mailto:murtajizali133@gmail.com">✉ murtajizali133@gmail.com</a><span>⌖ Bhakkar, Punjab, Pakistan</span><button id="langToggle" class="lang-btn" type="button">اردو</button></div>
+  <nav class="nav wrap" aria-label="Main navigation">
+    <a class="brand" href="#home"><span class="brand-mark">S</span><span>SmartTech <b>WorkHub</b><small>Learn • Work • Grow</small></span></a>
+    <button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
+    <div class="navlinks" id="navLinks"><a href="#home" data-en="Home" data-ur="ہوم">Home</a><a href="#services" data-en="Services" data-ur="سروسز">Services</a><a href="#free-tools" data-en="Free Tools" data-ur="مفت سہولتیں">Free Tools</a><a href="#learning" data-en="Learning" data-ur="تعلیم">Learning</a><a href="#jobs" data-en="Job Help" data-ur="نوکری میں مدد">Job Help</a><a href="#contact" data-en="Contact" data-ur="رابطہ">Contact</a></div>
+    <a class="nav-cta" href="#contact" data-en="Get in touch" data-ur="رابطہ کریں">Get in touch</a>
+  </nav>
 </header>
-
-<main class="wrap">
-  <section class="summary" aria-labelledby="sum-h">
-    <h1 id="sum-h">Review your order</h1>
-    <p class="lead">Choose a plan, pick how you want to pay, and see exactly what you will be charged.</p>
-
-    <div class="plans" role="radiogroup" aria-label="Plan">
-      <label class="plan"><input type="radio" name="plan" value="starter" data-price="2500" data-name="Starter">
-        <span class="plan-name">Starter</span><span class="plan-price">Rs 2,500<small>/month</small></span>
-        <span class="plan-desc">1 user, task board, monthly report</span></label>
-      <label class="plan"><input type="radio" name="plan" value="team" data-price="6000" data-name="Team" checked>
-        <span class="plan-name">Team</span><span class="plan-price">Rs 6,000<small>/month</small></span>
-        <span class="plan-desc">Up to 5 users, client portal, invoices</span></label>
-      <label class="plan"><input type="radio" name="plan" value="business" data-price="12000" data-name="Business">
-        <span class="plan-name">Business</span><span class="plan-price">Rs 12,000<small>/month</small></span>
-        <span class="plan-desc">Up to 20 users, analytics dashboard, priority support</span></label>
-    </div>
-
-    <dl class="totals">
-      <div><dt id="t-plan">Team plan</dt><dd id="t-price">Rs 6,000</dd></div>
-      <div><dt>Months</dt><dd><select id="months" aria-label="Months">
-        <option value="1">1 month</option><option value="3">3 months</option><option value="12">12 months (save 10%)</option></select></dd></div>
-      <div><dt>Discount</dt><dd id="t-disc">Rs 0</dd></div>
-      <div class="grand"><dt>Total due</dt><dd id="t-total">Rs 6,000</dd></div>
-    </dl>
-  </section>
-
-  <section class="pay" aria-labelledby="pay-h">
-    <h2 id="pay-h">Pay with</h2>
-    <div class="methods" role="tablist">
-      <button class="method active" data-m="jazz" role="tab" aria-selected="true">JazzCash</button>
-      <button class="method" data-m="easy" role="tab" aria-selected="false">Easypaisa</button>
-      <button class="method" data-m="bank" role="tab" aria-selected="false">Bank transfer</button>
-    </div>
-
-    <form id="payform" novalidate>
-      <div id="wallet-fields">
-        <label>Full name
-          <input id="name" type="text" autocomplete="name" placeholder="Murtajiz Mehdi" required></label>
-        <label>Mobile account number
-          <input id="phone" type="tel" inputmode="numeric" placeholder="03XX XXXXXXX" maxlength="12" required></label>
-        <p class="hint" id="wallet-hint">You will get a prompt in your JazzCash app to approve the payment.</p>
-      </div>
-
-      <div id="bank-fields" hidden>
-        <div class="bank-box">
-          <div><span>Account title</span><strong>SmartTech Solutions</strong></div>
-          <div><span>Bank</span><strong>Your bank name here</strong></div>
-          <div><span>Account / IBAN</span><strong>PKXX XXXX 0000 0000 0000 0000</strong></div>
-        </div>
-        <label>Transaction ID after transfer
-          <input id="txn" type="text" placeholder="e.g. 8841 2290 1167"></label>
-        <p class="hint">Replace the sample bank details above before going live.</p>
-      </div>
-
-      <p class="error" id="err" role="alert" hidden></p>
-      <button class="cta" type="submit" id="payBtn">Pay Rs 6,000</button>
-    </form>
-
-    <div class="done" id="done" hidden>
-      <h3>Payment request sent</h3>
-      <p id="done-text"></p>
-      <button class="cta ghost" id="again" type="button">Start over</button>
-    </div>
-  </section>
+<main>
+<section class="hero" id="home"><div class="wrap hero-grid">
+  <div class="hero-copy"><p class="eyebrow" data-en="YOUR DIGITAL GROWTH PARTNER" data-ur="آپ کی ڈیجیٹل ترقی کا ساتھی">YOUR DIGITAL GROWTH PARTNER</p>
+    <h1><span data-en="Welcome to" data-ur="خوش آمدید">Welcome to</span><br>SmartTech <em>WorkHub</em></h1>
+    <h2 data-en="Your Complete Digital Solutions Platform" data-ur="آپ کی ڈیجیٹل سہولتوں کا مکمل پلیٹ فارم">Your Complete Digital Solutions Platform</h2>
+    <p class="hero-desc" data-en="Websites, design, data services and practical free resources to help people learn new skills and move forward." data-ur="ویب سائٹس، ڈیزائن، ڈیٹا سروسز اور مفت سہولتیں تاکہ لوگ نئی مہارتیں سیکھیں اور آگے بڑھیں۔">Websites, design, data services and practical free resources to help people learn new skills and move forward.</p>
+    <div class="hero-actions"><a class="btn primary" href="#services" data-en="Explore services →" data-ur="سروسز دیکھیں ←">Explore services →</a><a class="btn ghost" href="#free-tools" data-en="Try free tools" data-ur="مفت سہولتیں آزمائیں">Try free tools</a></div>
+    <p class="tagline" data-en="Learn • Work • Earn • Grow" data-ur="سیکھیں • کام کریں • کمائیں • ترقی کریں">Learn • Work • Earn • Grow</p>
+  </div>
+  <div class="hero-visual"><div class="orbit"></div><img src="assets/founder-photo.webp" alt="SmartTech WorkHub founder portrait" class="founder"><div class="photo-caption"><b>SmartTech WorkHub</b><span data-en="Building a smarter digital future" data-ur="ایک بہتر ڈیجیٹل مستقبل کی تعمیر">Building a smarter digital future</span></div></div>
+</div></section>
+<section class="trust-strip"><div class="wrap trust-grid"><div><b>01</b><span data-en="Personal support" data-ur="ذاتی رہنمائی">Personal support</span></div><div><b>02</b><span data-en="Useful free resources" data-ur="مفید مفت سہولتیں">Useful free resources</span></div><div><b>03</b><span data-en="Services for businesses" data-ur="کاروبار کے لیے سروسز">Services for businesses</span></div><div><b>04</b><span data-en="Pakistan & worldwide" data-ur="پاکستان اور دنیا بھر میں">Pakistan & worldwide</span></div></div></section>
+<section class="section wrap" id="services"><div class="section-head"><p class="eyebrow" data-en="WHAT WE DO" data-ur="ہم کیا کرتے ہیں">WHAT WE DO</p><h2 data-en="Digital services that move you forward" data-ur="ڈیجیٹل سروسز جو آپ کو آگے بڑھائیں">Digital services that move you forward</h2><p data-en="Clear, practical support for individuals, startups and small businesses." data-ur="افراد، نئے کاروبار اور چھوٹے اداروں کے لیے آسان اور عملی مدد۔">Clear, practical support for individuals, startups and small businesses.</p></div>
+<div class="service-grid">
+  <article class="service-card"><span>⌘</span><h3 data-en="Website Development" data-ur="ویب سائٹ بنانا">Website Development</h3><p data-en="Responsive websites for shops, services and small businesses." data-ur="دکانوں، سروسز اور چھوٹے کاروبار کے لیے موبائل فرینڈلی ویب سائٹس۔">Responsive websites for shops, services and small businesses.</p><a href="#contact" data-en="Ask about a website →" data-ur="ویب سائٹ کے لیے پوچھیں ←">Ask about a website →</a></article>
+  <article class="service-card"><span>✦</span><h3 data-en="Graphic Designing" data-ur="گرافک ڈیزائننگ">Graphic Designing</h3><p data-en="Social posts, banners, flyers and simple brand visuals." data-ur="سوشل پوسٹس، بینرز، فلائرز اور برانڈ ڈیزائن۔">Social posts, banners, flyers and simple brand visuals.</p><a href="#contact" data-en="Discuss a design →" data-ur="ڈیزائن کے لیے رابطہ کریں ←">Discuss a design →</a></article>
+  <article class="service-card"><span>▤</span><h3 data-en="Data Entry" data-ur="ڈیٹا انٹری">Data Entry</h3><p data-en="Careful typing, document formatting and spreadsheet assistance." data-ur="درست ٹائپنگ، ڈاکومنٹ فارمیٹنگ اور اسپریڈشیٹ میں مدد۔">Careful typing, document formatting and spreadsheet assistance.</p><a href="#contact" data-en="Request data support →" data-ur="ڈیٹا سروس کے لیے رابطہ کریں ←">Request data support →</a></article>
+  <article class="service-card"><span>↗</span><h3 data-en="SEO & Digital Marketing" data-ur="SEO اور ڈیجیٹل مارکیٹنگ">SEO & Digital Marketing</h3><p data-en="Website basics, search visibility guidance and social content support." data-ur="ویب سائٹ کی بہتری، گوگل میں نظر آنے کی رہنمائی اور سوشل میڈیا مواد۔">Website basics, search visibility guidance and social content support.</p><a href="#contact" data-en="Improve my online presence →" data-ur="آن لائن موجودگی بہتر کریں ←">Improve my online presence →</a></article>
+</div></section>
+<section class="section tools-section" id="free-tools"><div class="wrap"><div class="section-head"><p class="eyebrow" data-en="FREE TOOLS" data-ur="مفت سہولتیں">FREE TOOLS</p><h2 data-en="A little help, at no cost" data-ur="بلا معاوضہ آپ کے لیے مدد">A little help, at no cost</h2><p data-en="Try these simple tools directly on this page." data-ur="یہ آسان ٹولز اسی ویب سائٹ پر استعمال کریں۔">Try these simple tools directly on this page.</p></div>
+<div class="tool-grid"><article class="tool-card"><div class="tool-icon">⌨</div><h3 data-en="Typing Speed Test" data-ur="ٹائپنگ اسپیڈ ٹیسٹ">Typing Speed Test</h3><p data-en="Practice typing and check your words per minute." data-ur="ٹائپنگ کی مشق کریں اور فی منٹ الفاظ کی رفتار دیکھیں۔">Practice typing and check your words per minute.</p><div class="typing-box"><p id="typingPrompt">Smart skills grow with daily practice.</p><textarea id="typingInput" rows="3" placeholder="Start typing the sentence here..."></textarea><div class="tool-actions"><button class="btn small primary" id="startTyping" data-en="Start test" data-ur="ٹیسٹ شروع کریں">Start test</button><button class="btn small ghost" id="finishTyping" data-en="Finish" data-ur="ختم کریں">Finish</button></div><p class="result" id="typingResult" aria-live="polite"></p></div></article>
+<article class="tool-card"><div class="tool-icon">▣</div><h3 data-en="Simple CV Builder" data-ur="آسان CV میکر">Simple CV Builder</h3><p data-en="Enter your details and print or save your CV as PDF." data-ur="اپنی معلومات لکھیں اور CV پرنٹ یا PDF میں محفوظ کریں۔">Enter your details and print or save your CV as PDF.</p><form id="cvForm" class="mini-form"><input id="cvName" required placeholder="Your full name"><input id="cvRole" required placeholder="Job title / skill"><textarea id="cvSummary" rows="2" placeholder="Short profile summary"></textarea><button class="btn small primary" type="submit" data-en="Create / Print CV" data-ur="CV بنائیں / پرنٹ کریں">Create / Print CV</button></form></article>
+<article class="tool-card"><div class="tool-icon">⌕</div><h3 data-en="SEO Quick Checklist" data-ur="SEO کی آسان چیک لسٹ">SEO Quick Checklist</h3><p data-en="A beginner-friendly checklist for improving a website." data-ur="ویب سائٹ بہتر بنانے کے لیے ابتدائی چیک لسٹ۔">A beginner-friendly checklist for improving a website.</p><ul class="checklist"><li><label><input type="checkbox"> <span data-en="Page has a clear title" data-ur="صفحے کا واضح عنوان ہے">Page has a clear title</span></label></li><li><label><input type="checkbox"> <span data-en="Works well on mobile" data-ur="موبائل پر درست کھلتا ہے">Works well on mobile</span></label></li><li><label><input type="checkbox"> <span data-en="Useful original content" data-ur="مفید اور اپنا مواد ہے">Useful original content</span></label></li><li><label><input type="checkbox"> <span data-en="Images have alt text" data-ur="تصاویر کا متبادل متن ہے">Images have alt text</span></label></li></ul><p class="note" data-en="This is a checklist, not an automatic website scan or ranking guarantee." data-ur="یہ چیک لسٹ ہے، خودکار اسکین یا گوگل رینکنگ کی ضمانت نہیں۔">This is a checklist, not an automatic website scan or ranking guarantee.</p></article></div></div></section>
+<section class="section wrap split-section" id="learning"><div class="split-copy"><p class="eyebrow" data-en="FREE LEARNING ACADEMY" data-ur="مفت تعلیمی اکیڈمی">FREE LEARNING ACADEMY</p><h2 data-en="Learn useful skills, step by step." data-ur="مفید مہارتیں قدم بہ قدم سیکھیں۔">Learn useful skills, step by step.</h2><p data-en="We plan to publish beginner-friendly lessons in computer basics, English, MS Word, Excel and website creation. Start with a skill and keep practising." data-ur="ہم کمپیوٹر کی بنیادی معلومات، انگلش، MS Word، Excel اور ویب سائٹ بنانے کے آسان اسباق فراہم کرنے کا ارادہ رکھتے ہیں۔ ایک مہارت سے آغاز کریں اور مشق جاری رکھیں۔">We plan to publish beginner-friendly lessons in computer basics, English, MS Word, Excel and website creation. Start with a skill and keep practising.</p><a class="btn primary" href="#contact" data-en="Suggest a lesson →" data-ur="سبق تجویز کریں ←">Suggest a lesson →</a></div><div class="learning-list"><div>💻 <b data-en="Computer basics" data-ur="کمپیوٹر کی بنیادی معلومات">Computer basics</b><small data-en="For complete beginners" data-ur="بالکل نئے سیکھنے والوں کے لیے">For complete beginners</small></div><div>📊 <b>MS Word & Excel</b><small data-en="Documents and spreadsheets" data-ur="ڈاکومنٹس اور اسپریڈشیٹس">Documents and spreadsheets</small></div><div>🌐 <b data-en="Website basics" data-ur="ویب سائٹ کی بنیادی باتیں">Website basics</b><small>HTML, CSS & responsive design</small></div><div>🗣 <b data-en="Everyday English" data-ur="روزمرہ انگلش">Everyday English</b><small data-en="Simple words and practice" data-ur="آسان الفاظ اور مشق">Simple words and practice</small></div></div></section>
+<section class="section jobs-section" id="jobs"><div class="wrap jobs-inner"><div><p class="eyebrow" data-en="JOB HELP CENTER" data-ur="نوکری میں مدد">JOB HELP CENTER</p><h2 data-en="Get ready for your next opportunity." data-ur="اپنے اگلے موقع کے لیے تیار ہوں۔">Get ready for your next opportunity.</h2><p data-en="We can help you prepare a CV, practise interview answers and learn how to check job advertisements carefully. We do not promise jobs or charge people to apply for jobs." data-ur="ہم CV بنانے، انٹرویو کی مشق اور نوکری کے اشتہارات کو احتیاط سے جانچنے میں مدد کر سکتے ہیں۔ ہم نوکری کی ضمانت نہیں دیتے اور درخواست دینے کے لیے پیسے نہیں مانگتے۔">We can help you prepare a CV, practise interview answers and learn how to check job advertisements carefully. We do not promise jobs or charge people to apply for jobs.</p></div><a class="btn primary" href="#contact" data-en="Get job preparation help →" data-ur="نوکری کی تیاری میں مدد لیں ←">Get job preparation help →</a></div></section>
+<section class="section wrap contact-section" id="contact"><div class="section-head"><p class="eyebrow" data-en="LET'S WORK TOGETHER" data-ur="آئیں مل کر کام کریں">LET'S WORK TOGETHER</p><h2 data-en="Tell us what you need." data-ur="بتائیں آپ کو کس چیز کی ضرورت ہے۔">Tell us what you need.</h2><p data-en="Send a message about a project, service or learning suggestion." data-ur="کسی پروجیکٹ، سروس یا سیکھنے کی تجویز کے بارے میں پیغام بھیجیں۔">Send a message about a project, service or learning suggestion.</p></div><form class="contact-form" id="contactForm"><input id="contactName" required placeholder="Your name"><input id="contactEmail" type="email" required placeholder="Your email"><select id="contactService"><option>Website Development</option><option>Graphic Designing</option><option>Data Entry</option><option>SEO / Digital Marketing</option><option>Free Learning / Job Help</option><option>Other</option></select><textarea id="contactMessage" required rows="4" placeholder="Write your message..."></textarea><button class="btn primary" type="submit" data-en="Send message by email →" data-ur="ای میل کے ذریعے پیغام بھیجیں ←">Send message by email →</button><p class="note" data-en="Your email app will open with the message ready. This demo form does not store submissions." data-ur="آپ کی ای میل ایپ پیغام کے ساتھ کھلے گی۔ یہ فارم معلومات محفوظ نہیں کرتا۔">Your email app will open with the message ready. This demo form does not store submissions.</p></form></section>
 </main>
-
-<footer class="foot">SmartTech Solutions · Bhakkar, Punjab, Pakistan. This page is a design preview; no money is charged.</footer>
+<footer><div class="wrap footer-inner"><a class="brand" href="#home"><span class="brand-mark">S</span><span>SmartTech <b>WorkHub</b><small>Learn • Work • Grow</small></span></a><p>© <span id="year"></span> SmartTech WorkHub. <span data-en="Made to help people and businesses grow." data-ur="لوگوں اور کاروبار کی ترقی میں مدد کے لیے۔">Made to help people and businesses grow.</span></p><a href="mailto:murtajizali133@gmail.com">murtajizali133@gmail.com</a></div></footer>
 <script src="script.js"></script>
-</body>
-</html>
+</body></html>

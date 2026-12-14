@@ -1,27 +1,12 @@
-const plans = document.querySelectorAll('input[name="plan"]');
-const months = document.getElementById('months');
-
-function updateTotal() {
-  const selected = document.querySelector('input[name="plan"]:checked');
-  if (!selected) return;
-
-  const price = Number(selected.dataset.price);
-  const count = Number(months.value);
-  const discount = count === 12 ? price * count * 0.10 : 0;
-  const total = price * count - discount;
-
-  document.getElementById('t-plan').textContent =
-    selected.dataset.name + ' plan';
-  document.getElementById('t-price').textContent =
-    'Rs ' + price.toLocaleString();
-  document.getElementById('t-disc').textContent =
-    'Rs ' + discount.toLocaleString();
-  document.getElementById('t-total').textContent =
-    'Rs ' + total.toLocaleString();
-  document.getElementById('payBtn').textContent =
-    'Preview Rs ' + total.toLocaleString();
-}
-
-plans.forEach(plan => plan.addEventListener('change', updateTotal));
-months.addEventListener('change', updateTotal);
-updateTotal();
+const $=id=>document.getElementById(id);
+$('year').textContent=new Date().getFullYear();
+$('menuBtn').addEventListener('click',()=>$('navLinks').classList.toggle('open'));
+document.querySelectorAll('#navLinks a').forEach(a=>a.addEventListener('click',()=>$('navLinks').classList.remove('open')));
+let language='en';
+$('langToggle').addEventListener('click',()=>{language=language==='en'?'ur':'en';document.body.classList.toggle('urdu',language==='ur');document.documentElement.lang=language;$('langToggle').textContent=language==='en'?'اردو':'English';document.querySelectorAll('[data-en][data-ur]').forEach(el=>el.textContent=el.dataset[language]);$('typingInput').placeholder=language==='en'?'Start typing the sentence here...':'یہ جملہ یہاں ٹائپ کریں...';});
+let startedAt=null;
+$('startTyping').addEventListener('click',()=>{startedAt=Date.now();$('typingInput').value='';$('typingInput').focus();$('typingResult').textContent=language==='en'?'Timer started. Type the sentence above.':'ٹائمر شروع ہوگیا۔ اوپر والا جملہ ٹائپ کریں۔';});
+$('finishTyping').addEventListener('click',()=>{if(!startedAt){$('typingResult').textContent=language==='en'?'Press Start test first.':'پہلے ٹیسٹ شروع کریں۔';return;}const secs=Math.max(1,(Date.now()-startedAt)/1000);const typed=$('typingInput').value.trim();const words=typed?typed.split(/\s+/).length:0;const wpm=Math.round(words/(secs/60));const accuracy=$('typingPrompt').textContent.length?Math.round([...typed].filter((c,i)=>c===$('typingPrompt').textContent[i]).length/$('typingPrompt').textContent.length*100):0;$('typingResult').textContent=language==='en'?`Result: ${wpm} WPM • approx. ${accuracy}% character match`:`نتیجہ: ${wpm} الفاظ فی منٹ • تقریباً ${accuracy}% حروف درست`;startedAt=null;});
+$('cvForm').addEventListener('submit',e=>{e.preventDefault();const name=$('cvName').value.trim(),role=$('cvRole').value.trim(),summary=$('cvSummary').value.trim();const w=window.open('','_blank');if(!w){alert('Please allow pop-ups to print your CV.');return;}w.document.write(`<!doctype html><html><head><title>CV - ${escapeHtml(name)}</title><style>body{font-family:Arial,sans-serif;max-width:750px;margin:50px auto;padding:20px;color:#17243a}h1{color:#087cff;border-bottom:2px solid #087cff;padding-bottom:12px}h2{font-size:17px;margin-top:30px}p{line-height:1.6}@media print{button{display:none}}</style></head><body><h1>${escapeHtml(name)}</h1><h2>${escapeHtml(role)}</h2><h2>Profile</h2><p>${escapeHtml(summary||'')}</p><p>Contact details can be added before sharing this CV.</p><button onclick="window.print()">Print / Save as PDF</button></body></html>`);w.document.close();});
+function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+$('contactForm').addEventListener('submit',e=>{e.preventDefault();const subject=encodeURIComponent('SmartTech WorkHub enquiry: '+$('contactService').value);const body=encodeURIComponent(`Name: ${$('contactName').value}\nEmail: ${$('contactEmail').value}\nService: ${$('contactService').value}\n\nMessage:\n${$('contactMessage').value}`);window.location.href=`mailto:murtajizali133@gmail.com?subject=${subject}&body=${body}`;});
